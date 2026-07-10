@@ -1,0 +1,38 @@
+# ==============================================================================
+# TrustScore AI - Optimized & Minimal Dependencies
+# ==============================================================================
+
+# Data Processing
+pandas==2.3.3
+numpy==1.26.4
+
+# Machine Learning
+scikit-learn==1.7.2
+xgboost==3.2.0
+
+# Explainable AI
+shap==0.49.1
+
+# Backend & API
+fastapi==0.115.0
+uvicorn==0.41.0
+python-multipart==0.0.32
+pydantic==2.12.5
+pydantic-settings==2.13.1
+email-validator==2.1.0
+
+# Database & Migrations
+SQLAlchemy==2.0.30
+alembic==1.13.1
+psycopg2-binary==2.9.12
+
+# Security & Authentication
+python-jose==3.5.0
+passlib==1.7.4
+bcrypt==4.1.3
+
+# Visualization & PDF Reports
+reportlab==5.0.0
+
+# Utilities
+joblib==1.4.2
