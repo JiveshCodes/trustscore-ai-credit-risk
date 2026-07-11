@@ -1,0 +1,106 @@
+{
+  "features": {
+    "numerical": [
+      {
+        "name": "age",
+        "label": "Age",
+        "type": "int",
+        "min": 18,
+        "max": 100,
+        "default": 35,
+        "belongs_to": "customer"
+      },
+      {
+        "name": "annual_income",
+        "label": "Annual Income",
+        "type": "float",
+        "min": 0,
+        "default": 50000.0,
+        "belongs_to": "customer"
+      },
+      {
+        "name": "years_of_employment",
+        "label": "Years of Employment",
+        "type": "int",
+        "min": 0,
+        "max": 100,
+        "default": 5,
+        "belongs_to": "customer"
+      },
+      {
+        "name": "credit_score",
+        "label": "Credit Score",
+        "type": "int",
+        "min": 300,
+        "max": 850,
+        "default": 650,
+        "belongs_to": "customer"
+      },
+      {
+        "name": "existing_loans",
+        "label": "Existing Loans",
+        "type": "int",
+        "min": 0,
+        "default": 0,
+        "belongs_to": "customer"
+      },
+      {
+        "name": "debt_to_income_ratio",
+        "label": "Debt-to-Income Ratio",
+        "type": "float",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.3,
+        "belongs_to": "customer"
+      },
+      {
+        "name": "loan_amount",
+        "label": "Loan Amount",
+        "type": "float",
+        "min": 1000,
+        "default": 20000.0,
+        "belongs_to": "loan"
+      },
+      {
+        "name": "loan_duration_months",
+        "label": "Loan Duration (Months)",
+        "type": "int",
+        "min": 6,
+        "max": 360,
+        "default": 36,
+        "belongs_to": "loan"
+      }
+    ],
+    "categorical": [
+      {
+        "name": "gender",
+        "label": "Gender",
+        "options": ["Male", "Female", "Other"],
+        "default": "Male",
+        "belongs_to": "customer"
+      },
+      {
+        "name": "employment_type",
+        "label": "Employment Type",
+        "options": ["Full-time", "Part-time", "Self-employed", "Unemployed"],
+        "default": "Full-time",
+        "belongs_to": "customer"
+      },
+      {
+        "name": "loan_purpose",
+        "label": "Loan Purpose",
+        "options": ["Debt Consolidation", "Home Improvement", "Education", "Auto", "Business", "Other"],
+        "default": "Debt Consolidation",
+        "belongs_to": "loan"
+      }
+    ]
+  },
+  "target": {
+    "name": "risk_category",
+    "mapping": {
+      "Low Risk": 0,
+      "Medium Risk": 1,
+      "High Risk": 2
+    }
+  }
+}
