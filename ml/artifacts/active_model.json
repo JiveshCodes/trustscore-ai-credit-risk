@@ -1,0 +1,5 @@
+{
+    "active_version": "v_1",
+    "best_model": "XGBoost",
+    "f1_score": 0.8138525890107636
+}
