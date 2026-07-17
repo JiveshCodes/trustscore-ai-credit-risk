@@ -1,0 +1,23 @@
+{
+    "credit_score": 0.1788814794497592,
+    "existing_loans": 0.09422514048450016,
+    "debt_to_income_ratio": 0.0913476843042579,
+    "years_of_employment": 0.046383303312276004,
+    "loan_amount": 0.02861840666372198,
+    "annual_income": 0.021436704469543735,
+    "employment_type_Unemployed": 0.008543591938504728,
+    "loan_duration_months": 0.007687772944932504,
+    "age": 0.0026995193549838345,
+    "loan_purpose_Home Improvement": 0.0010534848325734626,
+    "employment_type_Self-employed": 0.0008641179945835954,
+    "employment_type_Full-time": 0.0006871673240070337,
+    "loan_purpose_Other": 0.00043199699427313884,
+    "gender_Male": 0.00024562058659675223,
+    "loan_purpose_Auto": 0.00019477630010921604,
+    "gender_Female": 0.00014665530585326395,
+    "loan_purpose_Business": 0.0001267509745728321,
+    "loan_purpose_Debt Consolidation": 0.00010320960711007629,
+    "gender_Other": 7.932281042907792e-05,
+    "loan_purpose_Education": 3.330372863781448e-05,
+    "employment_type_Part-time": 3.253112283124517e-05
+}

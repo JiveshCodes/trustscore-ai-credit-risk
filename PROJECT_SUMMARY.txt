@@ -1,0 +1,409 @@
+================================================================================
+         PROJECT SUMMARY — TrustScore AI: Credit Risk Scoring Platform
+================================================================================
+Date Generated : 2026-07-16
+Project Root   : MAIN PROJECT CREDIT/
+Description    : Full-stack enterprise AI application for credit risk evaluation
+                 with Explainable AI (XAI), JWT auth, PDF reports, and a modern
+                 banking dashboard.
+================================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 1. PROJECT OVERVIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TrustScore AI is a production-ready, full-stack enterprise AI application that
+evaluates loan applicants' credit risk. The platform uses Machine Learning
+(Logistic Regression, Random Forest, XGBoost) combined with Explainable AI
+(SHAP) to classify applicants as Low Risk, Medium Risk, or High Risk — while
+providing detailed mathematical justifications for every prediction.
+
+Key highlights:
+  - Multiclass ML pipeline with automated best-model selection (F1-Score)
+  - SHAP-based local & global feature attribution (Explainable AI)
+  - JWT-based role authorization (Admin vs Loan Officer)
+  - Automated PDF report generation (ReportLab)
+  - Modern glassmorphism banking dashboard (React + Tailwind)
+  - Dockerized full-stack deployment
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 2. TECH STACK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Frontend:
+    - React (Vite build tool)
+    - Tailwind CSS (dark/brand styling with glassmorphism tokens)
+    - React Router (client-side routing)
+    - Recharts (interactive analytics charts)
+    - Axios (HTTP client)
+    - React Hook Form (form validation)
+    - Lucide Icons
+
+  Backend:
+    - FastAPI (Python async REST framework)
+    - SQLAlchemy ORM (database abstraction layer)
+    - Pydantic v2 (request/response validation)
+    - python-jose / JWT (authentication tokens)
+    - Passlib + bcrypt (password hashing)
+    - Alembic (database migrations)
+    - ReportLab (PDF report generation)
+
+  Machine Learning:
+    - Scikit-Learn (Logistic Regression, Random Forest, GridSearchCV)
+    - XGBoost (gradient boosting classifier)
+    - SHAP (SHapley Additive exPlanations — explainability)
+    - Joblib (model serialization)
+    - Pandas + NumPy (data processing)
+
+  Database:
+    - SQLite  → local development
+    - PostgreSQL → Docker / production
+
+  DevOps / Deployment:
+    - Docker (containerization for backend & frontend)
+    - Docker Compose (multi-service orchestration)
+    - Nginx (serves React frontend in production container)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 3. DIRECTORY STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MAIN PROJECT CREDIT/
+│
+├── ml/                          ← Machine Learning Pipeline
+│   ├── artifacts/               ← Serialized model files & metrics
+│   │   ├── best_model.joblib        (trained champion model ~488 KB)
+│   │   ├── preprocessor.joblib      (fitted sklearn preprocessor)
+│   │   ├── shap_explainer.joblib    (SHAP TreeExplainer ~505 KB)
+│   │   ├── shap_background.joblib   (background sample for SHAP)
+│   │   ├── feature_names.joblib     (ordered feature list)
+│   │   ├── global_importance.json   (SHAP global feature rankings)
+│   │   ├── model_comparison.json    (LR vs RF vs XGB metrics)
+│   │   └── active_model.json        (currently active model config)
+│   ├── credit_data.csv          ← Synthetic dataset (~492 KB, 5000+ rows)
+│   ├── generate_data.py         ← Synthetic data generator script
+│   ├── pipeline.py              ← Full training pipeline (preprocess →
+│   │                               GridSearchCV → evaluate → SHAP → save)
+│   ├── schema.json              ← Feature schema definition
+│   └── requirements.txt         ← ML-specific Python packages
+│
+├── backend/                     ← FastAPI REST Engine
+│   ├── app/
+│   │   ├── api/                 ← REST API Routers
+│   │   │   ├── auth.py              (login, register, token refresh)
+│   │   │   ├── customers.py         (CRUD customer management)
+│   │   │   ├── predictions.py       (credit risk scoring + SHAP)
+│   │   │   ├── analytics.py         (dashboard stats & charts data)
+│   │   │   ├── reports.py           (PDF download endpoint)
+│   │   │   └── schema.py            (shared schema endpoint)
+│   │   ├── core/                ← App configuration & security
+│   │   │   (JWT settings, CORS, environment variables)
+│   │   ├── db/                  ← Database layer
+│   │   │   ├── models/              (SQLAlchemy ORM models)
+│   │   │   └── migrations/          (Alembic migration environment)
+│   │   ├── ml_model/            ← ML inference layer
+│   │   │   (model loader, SHAP inference wrapper)
+│   │   ├── schemas/             ← Pydantic request/response schemas
+│   │   ├── utils/
+│   │   │   └── pdf.py               (ReportLab PDF builder utility)
+│   │   └── main.py              ← FastAPI app entry point & seeder
+│   ├── alembic.ini              ← DB migration config
+│   ├── Dockerfile               ← Backend container definition
+│   ├── requirements.txt         ← Backend Python packages
+│   └── credit_risk.db           ← SQLite development database
+│
+├── frontend/                    ← React Vite Dashboard
+│   ├── src/
+│   │   ├── pages/               ← Application pages
+│   │   │   ├── Login.jsx            (auth login page)
+│   │   │   ├── Register.jsx         (new user registration)
+│   │   │   ├── Dashboard.jsx        (main analytics overview)
+│   │   │   ├── LoanApplication.jsx  (credit risk scoring form)
+│   │   │   ├── PredictionHistory.jsx(past predictions table)
+│   │   │   ├── CustomerManagement.jsx (admin customer CRUD)
+│   │   │   ├── XAIAnalytics.jsx     (SHAP charts & explainability)
+│   │   │   ├── ModelMetrics.jsx     (ML model performance dashboard)
+│   │   │   ├── ReportsLibrary.jsx   (PDF reports download center)
+│   │   │   └── Settings.jsx         (user profile & app settings)
+│   │   ├── components/          ← Reusable UI components
+│   │   │   (Sidebar, Navbar, ProtectedRoute guard)
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx      (JWT session management)
+│   │   ├── App.jsx              ← Route definitions
+│   │   ├── index.css            ← Glassmorphism CSS design system
+│   │   └── main.jsx             ← React entry point
+│   ├── tailwind.config.js       ← Custom dark/brand color palette
+│   ├── package.json             ← Node.js config & dependencies
+│   ├── vite.config.js           ← Vite build configuration
+│   └── Dockerfile               ← Nginx frontend container
+│
+├── docs/                        ← Architecture & UML documentation
+│   └── architecture.md              (Mermaid diagrams: ERD, system flow)
+│
+├── docker-compose.yml           ← Full-stack container orchestration
+├── requirements.txt             ← Root Python dependencies
+├── .env                         ← Environment variables (local)
+├── .env.example                 ← Environment variable template
+├── credit_risk.db               ← Root-level SQLite DB
+├── get_exact_versions.py        ← Utility to check installed versions
+├── test_login.py                ← API login test script
+└── README.md                    ← Full project documentation
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 4. MACHINE LEARNING PIPELINE (ml/)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHAT WAS DONE:
+  a) Synthetic Data Generation (generate_data.py)
+     - Generated realistic credit application dataset (credit_data.csv)
+     - ~5000+ rows with features: income, loan amount, credit score, 
+       employment, debt-to-income ratio, loan purpose, etc.
+     - Target: 3-class risk label (Low / Medium / High)
+
+  b) Full Training Pipeline (pipeline.py)
+     - Data loading & validation
+     - Preprocessing: StandardScaler (numeric) + OneHotEncoder (categorical)
+     - Stratified train/test split
+     - Three models trained & compared:
+         * Logistic Regression (baseline)
+         * Random Forest (ensemble)
+         * XGBoost (gradient boosting)
+     - GridSearchCV hyperparameter tuning for each model
+     - Best model selected automatically by F1-Score (macro)
+     - SHAP TreeExplainer fitted on best model
+     - All artifacts serialized with Joblib
+
+  c) Artifacts Generated (ml/artifacts/)
+     - best_model.joblib        → champion ML model
+     - preprocessor.joblib      → fitted feature transformer
+     - shap_explainer.joblib    → SHAP explainer object
+     - shap_background.joblib   → background data for SHAP
+     - feature_names.joblib     → feature column order
+     - global_importance.json   → top features by mean |SHAP|
+     - model_comparison.json    → precision/recall/F1 for all 3 models
+     - active_model.json        → currently active model metadata
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 5. BACKEND (FastAPI)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHAT WAS DONE:
+  a) FastAPI Application (main.py)
+     - App startup: loads ML model & SHAP explainer into memory
+     - Database initialization & table creation on startup
+     - Default user seeding (admin + loan officer)
+     - CORS middleware configuration
+     - All routers registered
+
+  b) Authentication (api/auth.py)
+     - POST /api/auth/login     → returns JWT access token
+     - POST /api/auth/register  → creates new user (admin only)
+     - POST /api/auth/refresh   → refreshes token
+     - JWT with role-based claims (admin / loan_officer)
+     - bcrypt password hashing via Passlib
+
+  c) Customer Management (api/customers.py)
+     - GET    /api/customers/      → list all customers (paginated)
+     - POST   /api/customers/      → create new customer
+     - GET    /api/customers/{id}  → get single customer
+     - PUT    /api/customers/{id}  → update customer
+     - DELETE /api/customers/{id}  → delete customer (admin only)
+
+  d) Credit Risk Predictions (api/predictions.py)
+     - POST /api/predictions/      → run credit risk prediction
+       * Accepts full loan application form data
+       * Runs ML inference → returns: risk class, confidence scores
+       * Computes SHAP local explanations for the prediction
+       * Saves result to database
+     - GET  /api/predictions/      → prediction history (filtered/paginated)
+     - GET  /api/predictions/{id}  → single prediction with SHAP data
+
+  e) Analytics (api/analytics.py)
+     - GET /api/analytics/dashboard  → aggregated stats for dashboard
+       * Total applications, approval rate, risk distribution
+       * Monthly trend data, average scores
+     - GET /api/analytics/risk-distribution → chart data
+     - GET /api/analytics/trends          → time-series chart data
+
+  f) Reports (api/reports.py)
+     - GET /api/reports/{prediction_id}/pdf
+       * Generates full PDF credit evaluation report
+       * Uses ReportLab to compile: applicant info, risk verdict,
+         color-coded badge, SHAP feature explanation table
+       * Returns as downloadable binary stream
+
+  g) Database Models (db/)
+     - User model: id, email, hashed_password, role, created_at
+     - Customer model: id, name, phone, email, address, created_at
+     - Prediction model: id, customer_id, user_id, input_data (JSON),
+       risk_class, confidence scores, shap_values (JSON), created_at
+     - Alembic migrations configured for schema versioning
+
+  h) ML Inference Layer (ml_model/)
+     - Loads best_model.joblib + preprocessor.joblib on startup
+     - Loads shap_explainer.joblib for real-time SHAP computation
+     - Preprocessing → model.predict_proba → SHAP values pipeline
+
+  i) PDF Utility (utils/pdf.py)
+     - ReportLab-based PDF builder
+     - Sections: header, applicant details, risk verdict with badge,
+       confidence breakdown, top SHAP feature attribution table, footer
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 6. FRONTEND (React + Vite)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHAT WAS DONE:
+  a) Design System (index.css + tailwind.config.js)
+     - Dark mode glassmorphism design tokens
+     - Custom brand color palette (CSS variables)
+     - Glass card components, backdrop blur effects
+     - Smooth transitions and hover animations
+
+  b) Authentication Flow
+     - Login.jsx       → styled login form with JWT token storage
+     - Register.jsx    → new user registration (admin-guarded)
+     - AuthContext.jsx → React Context managing login state,
+                         token storage, auto-logout on expiry
+     - ProtectedRoute  → route guard redirecting unauthenticated users
+
+  c) Dashboard (Dashboard.jsx)
+     - KPI stat cards: total applications, approval rate, avg credit score
+     - Risk distribution donut chart (Recharts)
+     - Monthly application trend line chart (Recharts)
+     - Recent predictions table with risk badges
+     - Quick action buttons
+
+  d) Loan Application Form (LoanApplication.jsx)
+     - Multi-step or full form: personal info, financial details,
+       loan details, employment info
+     - React Hook Form validation
+     - Submits to /api/predictions/ → displays result in real-time
+     - SHAP explanation waterfall shown after prediction
+
+  e) Prediction History (PredictionHistory.jsx)
+     - Paginated table of all past predictions
+     - Filterable by risk class, date range, customer
+     - Expandable rows showing SHAP values
+     - PDF download button per row
+
+  f) Customer Management (CustomerManagement.jsx)
+     - Full CRUD interface for customer records
+     - Search & filter functionality
+     - Modal forms for create/edit
+     - Admin-only delete capability
+
+  g) XAI Analytics (XAIAnalytics.jsx)
+     - Global feature importance bar chart (mean |SHAP|)
+     - Local SHAP waterfall chart for selected prediction
+     - Explainability breakdown by risk class
+
+  h) Model Metrics (ModelMetrics.jsx)
+     - Comparison table: Logistic Regression vs Random Forest vs XGBoost
+     - Precision, Recall, F1-Score per class
+     - Currently active model indicator
+
+  i) Reports Library (ReportsLibrary.jsx)
+     - Grid of generated reports
+     - One-click PDF download per prediction
+
+  j) Settings (Settings.jsx)
+     - User profile management
+     - Password change form
+     - App preferences
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 7. DEPLOYMENT & DEVOPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  docker-compose.yml orchestrates 3 services:
+    1. db         → PostgreSQL 15 container (port 5432)
+    2. backend    → FastAPI container (port 8000)
+                    Mounts ML artifacts directory
+                    Waits for DB health check
+    3. frontend   → Nginx container (port 80)
+                    Serves production React build
+
+  Backend Dockerfile:
+    - Python 3.11 slim base
+    - Installs requirements.txt
+    - Runs: uvicorn app.main:app
+
+  Frontend Dockerfile:
+    - Node 18 build stage → npm run build
+    - Nginx alpine serve stage → copies dist/
+
+  Environment Variables (.env):
+    - DATABASE_URL       (SQLite or PostgreSQL connection string)
+    - SECRET_KEY         (JWT signing secret)
+    - ALGORITHM          (HS256)
+    - ACCESS_TOKEN_EXPIRE_MINUTES
+    - POSTGRES_* variables for Docker
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 8. DEFAULT CREDENTIALS (for testing)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  System Administrator:
+    Email    : admin@bank.com
+    Password : admin123
+    Role     : admin (full access, user management, delete)
+
+  Loan Officer:
+    Email    : officer@bank.com
+    Password : officer123
+    Role     : loan_officer (predictions, reports, read-only customers)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 9. HOW TO RUN LOCALLY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Step 1 — Install Python dependencies:
+    python -m venv venv
+    venv\Scripts\activate
+    pip install -r requirements.txt
+
+  Step 2 — Generate data & train models:
+    python ml/generate_data.py
+    python ml/pipeline.py
+
+  Step 3 — Start backend:
+    uvicorn backend.app.main:app --reload
+    → API available at http://localhost:8000
+    → Swagger docs at http://localhost:8000/docs
+
+  Step 4 — Start frontend (new terminal):
+    cd frontend
+    npm install
+    npm run dev
+    → Dashboard at http://localhost:5173
+
+  OR via Docker:
+    docker-compose up --build
+    → Frontend: http://localhost
+    → Backend:  http://localhost:8000
+    → DB:       localhost:5432
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 10. DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  README.md              → Full project overview & setup guide
+  docs/architecture.md   → Mermaid UML/ERD/system architecture diagrams
+  Report Format.doc      → Academic project report format document
+  .env.example           → Template for environment variables
+  PROJECT_SUMMARY.txt    → This file (complete project summary)
+
+================================================================================
+                              END OF SUMMARY
+================================================================================
