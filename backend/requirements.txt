@@ -36,3 +36,4 @@ reportlab==5.0.0
 
 # Utilities
 joblib==1.4.2
+groq

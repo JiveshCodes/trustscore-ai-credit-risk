@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
+import Chatbot from './components/Chatbot';
 
 // Page components
 import Login from './pages/Login';
@@ -53,6 +54,9 @@ const Layout = ({ children }) => {
           {children}
         </AnimatedMain>
       </div>
+
+      {/* Floating AI Assistant Chatbot */}
+      <Chatbot />
     </div>
   );
 };

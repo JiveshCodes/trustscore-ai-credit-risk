@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.db.session import engine, Base
-from app.api import auth, customers, predictions, analytics, reports, schema
+from app.api import auth, customers, predictions, analytics, reports, schema, chat
 from app.db.models import User
 from app.core.security import get_password_hash
 
@@ -146,6 +146,7 @@ app.include_router(predictions.router, prefix="/api/v1")
 app.include_router(analytics.router, prefix="/api/v1")
 app.include_router(reports.router, prefix="/api/v1")
 app.include_router(schema.router, prefix="/api/v1")
+app.include_router(chat.router, prefix="/api/v1")
 
 @app.get("/")
 def read_root():
