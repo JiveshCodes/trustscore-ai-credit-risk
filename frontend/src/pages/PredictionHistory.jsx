@@ -77,7 +77,6 @@ const PredictionHistory = () => {
   };
 
   return (
-  return (
     <div className="space-y-8 animate-fade-in">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-white/90 via-indigo-50/60 to-purple-50/60 dark:from-slate-900/90 dark:via-indigo-950/40 dark:to-purple-950/40 border border-white/80 dark:border-white/10 backdrop-blur-xl shadow-card">
